@@ -1,0 +1,306 @@
+/* ===== RESET ===== */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+/* ===== BASE ===== */
+body {
+  background: linear-gradient(135deg, #070f46, #0f0f0f, #2a333d);
+  color: #fff;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  min-height: 100vh;
+}
+
+/* ===== NAVBAR ===== */
+.navbar {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+  padding: 1rem 2rem;
+  background: rgba(15,15,15,0.97);
+  border-bottom: 0.5px solid #222;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.logo {
+  font-size: 1.6rem;
+  font-family: 'Bungee';
+  -webkit-text-stroke: #6071f5 0.5px;
+  font-weight: 700;
+  color: #000000;
+  letter-spacing: 3px;
+  cursor: pointer;
+}
+
+.search-wrap {
+  flex: 1;
+  max-width: 420px;
+  position: relative;
+}
+
+.search-wrap input {
+  width: 100%;
+  background: #1a1a1a;
+  border: 0.5px solid #333;
+  border-radius: 6px;
+  padding: 8px 12px 8px 38px;
+  color: #fff;
+  font-size: 14px;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.search-wrap input:focus { border-color: #555; }
+.search-wrap input::placeholder { color: #666; }
+
+.search-icon {
+  position: absolute;
+  left: 11px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #666;
+  font-size: 15px;
+  pointer-events: none;
+}
+
+/* ===== CATEGORÍAS ===== */
+.categories {
+  display: flex;
+  gap: 8px;
+  padding: 1.2rem 2rem 0;
+  flex-wrap: wrap;
+}
+
+.cat-btn {
+  padding: 5px 16px;
+  border-radius: 20px;
+  border: 0.5px solid #444;
+  background: transparent;
+  color: #aaa;
+  font-size: 13px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.cat-btn:hover { border-color: #fff; color: #fff; }
+.cat-btn.active { background: #051273; border-color: #051273; color: #fff; }
+
+/* ===== SECCIÓN ===== */
+.section { padding: 1.8rem 2rem 0.5rem; }
+.section-title { font-size: 1.1rem; font-weight: 500; color: #ddd; margin-bottom: 1rem; }
+
+/* ===== GRID ===== */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 14px;
+}
+
+/* ===== CARD ===== */
+.card {
+  background: #1a1a1a;
+  border: 0.5px solid #222;
+  border-radius: 8px;
+  overflow: hidden;
+  cursor: pointer;
+  transition: transform 0.2s, border-color 0.2s;
+}
+.card:hover { transform: scale(1.05); border-color: #555; }
+
+.card-thumb {
+  width: 100%;
+  aspect-ratio: 16/9;
+  object-fit: cover;
+  display: block;
+  background: #222;
+}
+
+.card-info { padding: 8px 10px 10px; }
+.card-title { font-size: 13px; font-weight: 500; color: #eee; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.card-cat { font-size: 11px; color: #051273; margin-top: 4px; -webkit-text-stroke: 0.2px rgb(151, 173, 238); }
+
+.badge-serie {
+  display: inline-block;
+  font-size: 10px;
+  background: #333;
+  color: #aaa;
+  border-radius: 3px;
+  padding: 2px 6px;
+  margin-top: 4px;
+}
+
+/* ===== SIN RESULTADOS ===== */
+.no-results { color: #666; font-size: 14px; padding: 2rem; }
+
+/* ===== MODAL (películas) ===== */
+.modal-bg {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.85);
+  z-index: 200;
+  align-items: center;
+  justify-content: center;
+}
+.modal-bg.open { display: flex; }
+
+.modal {
+  background: #181818;
+  border-radius: 10px;
+  width: 90%;
+  max-width: 720px;
+  overflow: hidden;
+  border: 0.5px solid #333;
+  position: relative;
+}
+
+.modal-player { width: 100%; aspect-ratio: 16/9; background: #000; }
+.modal-player iframe { width: 100%; height: 100%; border: none; display: block; }
+
+.modal-close {
+  position: absolute;
+  top: 10px; right: 12px;
+  background: rgba(0,0,0,0.75);
+  border: none; color: #fff;
+  border-radius: 50%;
+  width: 30px; height: 30px;
+  font-size: 16px; cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  z-index: 10;
+}
+.modal-close:hover { background: rgba(255,255,255,0.15); }
+
+.modal-body { padding: 1rem 1.25rem 1.25rem; }
+.modal-title { font-size: 1.1rem; font-weight: 500; margin-bottom: 4px; }
+.modal-cat { font-size: 12px; color: #051273; margin-bottom: 8px; }
+.modal-desc { font-size: 13px; color: #aaa; line-height: 1.6; }
+
+/* ===== PÁGINA DE DETALLE DE SERIE ===== */
+#detailView { display: none; }
+#detailView.active { display: block; }
+#homeView { display: block; }
+#homeView.hidden { display: none; }
+
+.detail-hero {
+  display: flex;
+  gap: 2rem;
+  padding: 2rem;
+  border-bottom: 0.5px solid #222;
+}
+
+.detail-thumb {
+  width: 280px;
+  min-width: 280px;
+  aspect-ratio: 16/9;
+  object-fit: cover;
+  border-radius: 8px;
+  background: #222;
+}
+
+.detail-info { flex: 1; }
+.detail-badge {
+  display: inline-block;
+  font-size: 11px;
+  background: #051273;
+  color: #fff;
+  border-radius: 4px;
+  padding: 3px 10px;
+  margin-bottom: 10px;
+  letter-spacing: 1px;
+}
+
+.detail-titulo { font-size: 1.8rem; font-weight: 700; margin-bottom: 8px; }
+.detail-cat { font-size: 13px; color: #888; margin-bottom: 12px; }
+.detail-desc { font-size: 14px; color: #bbb; line-height: 1.7; }
+
+/* ===== TEMPORADAS ===== */
+.temporadas-wrap { padding: 1.5rem 2rem; }
+
+.temporada-tabs {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 1.5rem;
+}
+
+.temp-btn {
+  padding: 6px 18px;
+  border-radius: 6px;
+  border: 0.5px solid #444;
+  background: transparent;
+  color: #aaa;
+  font-size: 13px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.temp-btn:hover { border-color: #fff; color: #fff; }
+.temp-btn.active { background: #051273; border-color: #051273; color: #fff; }
+
+/* ===== EPISODIOS ===== */
+.episodios-lista { display: flex; flex-direction: column; gap: 10px; }
+
+.episodio-card {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+  background: #1a1a1a;
+  border: 0.5px solid #222;
+  border-radius: 8px;
+  padding: 12px;
+  cursor: pointer;
+  transition: background 0.2s, border-color 0.2s;
+}
+.episodio-card:hover { background: #242424; border-color: #444; }
+
+.ep-thumb {
+  width: 160px;
+  min-width: 160px;
+  aspect-ratio: 16/9;
+  object-fit: cover;
+  border-radius: 5px;
+  background: #222;
+}
+
+.ep-info { flex: 1; padding-top: 2px; }
+.ep-num { font-size: 11px; color: #666; margin-bottom: 4px; }
+.ep-titulo { font-size: 14px; font-weight: 500; color: #eee; margin-bottom: 6px; }
+.ep-desc { font-size: 12px; color: #888; line-height: 1.5; }
+
+.ep-play {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  min-width: 36px;
+  height: 36px;
+  background: #051273;
+  border-radius: 50%;
+  font-size: 14px;
+  color: #fff;
+  margin-top: 4px;
+}
+
+/* ===== BOTÓN VOLVER ===== */
+.btn-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin: 1.5rem 2rem 0;
+  background: transparent;
+  border: 0.5px solid #444;
+  color: #aaa;
+  border-radius: 6px;
+  padding: 6px 14px;
+  font-size: 13px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.btn-back:hover { border-color: #fff; color: #fff; }
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 600px) {
+  .detail-hero { flex-direction: column; }
+  .detail-thumb { width: 100%; min-width: unset; }
+  .ep-thumb { width: 110px; min-width: 110px; }
+  .navbar { gap: 1rem; padding: 0.8rem 1rem; }
+  .section, .categories, .temporadas-wrap, .btn-back { padding-left: 1rem; padding-right: 1rem; }
+}

@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>YouFlix</title>
+
+  <!-- Tabler Icons -->
+  <link rel="stylesheet"
+    href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css" />
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Permanent+Marker&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bungee&display=swap" rel="stylesheet">
+
+  <!-- Estilos -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  
+  <!-- ===== NAVBAR ===== -->
+  <nav class="navbar">
+    <span class="logo">YOUFLIX</span>
+
+    <div class="search-wrap">
+      <i class="ti ti-search search-icon" aria-hidden="true"></i>
+      <input type="text" id="searchInput" placeholder="Buscar videos y series..." />
+    </div>
+  </nav>
+
+  <!-- ===== FILTROS POR CATEGORÍA ===== -->
+  <div class="categories" id="categories"></div>
+
+  <!-- ===== VISTA HOME (grid de tarjetas) ===== -->
+  <div id="homeView">
+    <main id="content"></main>
+  </div>
+
+  <!-- ===== VISTA DETALLE DE SERIE ===== -->
+  <div id="detailView"></div>
+
+  <!-- ===== MODAL / REPRODUCTOR ===== -->
+  <div class="modal-bg" id="modalBg">
+    <div class="modal">
+      <button class="modal-close" id="modalClose" aria-label="Cerrar">✕</button>
+
+      <div class="modal-player">
+        <iframe id="modalFrame" allowfullscreen></iframe>
+      </div>
+
+      <div class="modal-body">
+        <div class="modal-title" id="modalTitle"></div>
+        <div class="modal-cat"   id="modalCat"></div>
+        <div class="modal-desc"  id="modalDesc"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== SCRIPTS ===== -->
+  <script src="app.js"></script>
+
+</body>
+</html>
